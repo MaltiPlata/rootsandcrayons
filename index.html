@@ -465,7 +465,7 @@ select.field{appearance:none;-webkit-appearance:none;padding-right:44px;cursor:p
 .starter__hy{font-family:var(--f-hy);font-weight:600;font-size:1.05rem;color:var(--deep);line-height:1.3}
 .starter__say{font-weight:600;font-size:.92rem;color:var(--ink-3);margin-top:-4px}
 .starter__why{font-size:.98rem;color:var(--ink-2);flex:1}
-.starter__buy{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
+.starter__buy{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
 .starter__foot{margin-top:clamp(24px,3vw,34px)}
 .starter__after{margin-top:20px;font-size:1.03rem;color:var(--ink-2)}
 .starter__after a{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--teal)}
@@ -2037,11 +2037,10 @@ const SEASONS = [
   function gcardHTML(o) {
     return `
     <li class="starter__item ${o.cls || ""} c-${o.color}"${o.find ? ` data-find="${esc(o.find)}"` : ""}${o.pid ? ` data-pid="${esc(o.pid)}"` : ""}>
-      <div class="starter__tile">${miniCard(o)}</div>
+      <div class="starter__shot"><img src="photos/tiles/${esc(o.pid || "")}.webp" alt="${esc(o.title || "")}" width="640" height="640" loading="lazy" decoding="async"></div>
       <div class="starter__body">
         ${o.step ? `<span class="starter__step">${esc(o.step)}</span>` : ""}
         <h3 class="starter__name">${esc(o.title)}</h3>
-        <p class="starter__why">${o.why || ""}</p>
         <div class="starter__buy"><span class="price">${o.price || ""}</span>${o.action || ""}</div>
       </div>
     </li>`;
@@ -2078,7 +2077,7 @@ const SEASONS = [
   const starterGrid = document.getElementById("starterGrid");
   if (starterGrid) {
     const priceOf = id => (productById[id] && productById[id].free ? 0 : (productById[id] ? productById[id].price : 0));
-    starterGrid.innerHTML = STARTER.slice().sort((a, b) => priceOf(a[0]) - priceOf(b[0])).map(([id, step, why]) => {
+    starterGrid.innerHTML = STARTER.map(([id, step, why]) => {
       const x = productById[id];
       if (!x) return "";
       // The alphabet is bought in its own section below, so its card only points there
