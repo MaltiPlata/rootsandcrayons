@@ -305,7 +305,7 @@ select.field{appearance:none;-webkit-appearance:none;padding-right:44px;cursor:p
 .card__hy.is-xlong{font-size:2.7em}
 .card__say{margin-top:.25em;font-family:var(--f-body);font-weight:600;font-size:1.5em;line-height:1.2;color:var(--ink-2)}
 .card__note{margin:0 1.9em;padding:1.1em 0 0;border-top:.08em solid #E6E4EC;font-family:var(--f-body);font-weight:500;font-size:1.35em;line-height:1.2;color:var(--ink-3)}
-.card__logo{width:5.6em;height:auto;margin:.75em auto 1.35em;fill:#8F8E99;flex:none}
+.card__logo{width:5.6em;height:auto;margin:.75em 1.9em 1.35em auto;fill:#8F8E99;flex:none}
 .card__face{width:12.2em;height:12.2em;margin-bottom:1.5em;flex:none}
 .card__photo{flex:none;width:100%;height:13.6em;margin-bottom:1.6em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5em;
   border:.19em solid var(--c);border-radius:1.4em;background:var(--tint);color:var(--ink-3);font-family:var(--f-body);font-weight:600;font-size:1em}
@@ -394,7 +394,7 @@ select.field{appearance:none;-webkit-appearance:none;padding-right:44px;cursor:p
 .card--mini .card__hy.is-long{font-size:2.75em}
 .card--mini .card__hy.is-xlong{font-size:2.15em}
 .card--mini .card__say{font-size:1.8em}
-.card--mini .card__logo{width:5em;margin:.45em auto 1em}
+.card--mini .card__logo{width:5em;margin:.45em 1.3em 1em auto}
 /* A real photo from the pack on its tile, the way the printed card carries it */
 .card--mini .card__pic{flex:none;display:block;width:100%;height:auto;aspect-ratio:224/111;object-fit:cover;border-radius:1.3em;margin-bottom:1.1em;background:var(--tint)}
 .card--mini .card__art{flex:none;position:relative;display:block;width:100%;aspect-ratio:224/111;border-radius:1.3em;margin-bottom:1.1em;background:var(--tint);overflow:hidden}
@@ -478,6 +478,13 @@ select.field{appearance:none;-webkit-appearance:none;padding-right:44px;cursor:p
 .abc-card__top .shape{width:18px;height:18px}
 .abc-card__label,.abc-card__num{font-weight:800;font-size:.78rem;line-height:1;letter-spacing:.16em;text-transform:uppercase;color:var(--deep)}
 .abc-card__num{margin-left:auto;letter-spacing:.08em}
+.abc-card__photo{margin:0;position:relative;aspect-ratio:520/277;overflow:hidden;background:#fff;border-bottom:3px solid var(--c);transition:border-color .2s}
+.abc-card__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.abc-card__photo.is-art img{object-fit:contain;padding:4% 6%}
+.abc-card__photo.is-empty{display:grid;place-items:center;background:var(--tint)}
+.abc-card__soon{font-weight:700;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--deep);opacity:.65}
+.abc-card__photo:not(.is-empty) .abc-card__soon{display:none}
+.abc-card__logo{display:block;width:84px;height:auto;margin:0 16px 14px auto;fill:#8F8E99}
 .abc-card__body{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 18px;align-items:center;padding:16px 18px 18px}
 .abc-card__glyph{display:flex;align-items:baseline;justify-content:center;gap:.1em;min-width:1.5em;font-family:var(--f-hy);font-weight:700;font-size:4.4rem;line-height:1.05;color:var(--deep)}
 .abc-card__glyph .low{font-size:.62em;font-weight:600}
@@ -1224,6 +1231,9 @@ a.soc:active{transform:translateY(4px);box-shadow:0 2px 0 var(--edge)}
             <span class="abc-card__label">Alphabet</span>
             <span class="abc-card__num" data-abc="num">01 of 39</span>
           </div>
+          <figure class="abc-card__photo is-empty" data-abc="photo">
+            <span class="abc-card__soon">Photo on the way</span>
+          </figure>
           <div class="abc-card__body">
             <p class="abc-card__glyph" lang="hy"><span data-abc="up">Ա</span><span class="low" data-abc="low">ա</span></p>
             <div>
@@ -1233,6 +1243,7 @@ a.soc:active{transform:translateY(4px);box-shadow:0 2px 0 var(--edge)}
             <p class="abc-card__word"><span class="abc-card__hy" lang="hy" data-abc="word">Արև</span><span class="abc-card__say" data-abc="say">a-REV</span><span class="abc-card__en" data-abc="en">sun</span></p>
             <p class="abc-card__note" data-abc="note"></p>
           </div>
+          <svg class="abc-card__logo" viewBox="0 0 1104 527" aria-hidden="true"><use href="#logo" width="1104" height="527"/></svg>
         </article>
         <div class="abc__controls">
           <button class="pill" type="button" id="abcPrev">Back</button>
@@ -1809,6 +1820,27 @@ const ALPHABET = [
   ["Օ","օ","o","Օ","the o in more","Օդապարիկ","o-da-pa-RIK","balloon","Its name is just the letter itself."],
   ["Ֆ","ֆ","fe","Ֆե","the f in fish","Ֆուտբոլ","foot-BOL","soccer"]
 ];
+// The photo panel on each letter card, cut from the finished pack cards so every
+// letter's picture comes out of the same batch. "photo" runs flush to the edges,
+// "art" is a drawing that keeps the breathing room around it. A letter that is not
+// listed shows the waiting-for-a-photo panel instead of a gap.
+const ABC_PIC = {
+  "Ա": ["photos/abc/ayb.webp", "photo"],
+  "Դ": ["photos/abc/da.webp", "art"],
+  "Ֆ": ["photos/abc/fe.webp", "art"],
+  "Ի": ["photos/abc/ini.webp", "art"],
+  "Ք": ["photos/abc/ke.webp", "photo"],
+  "Լ": ["photos/abc/lyun.webp", "art"],
+  "Օ": ["photos/abc/o.webp", "art"],
+  "Ս": ["photos/abc/se.webp", "art"],
+  "Շ": ["photos/abc/sha.webp", "photo"],
+  "Թ": ["photos/abc/to.webp", "art"],
+  "Ծ": ["photos/abc/tsa.webp", "art"],
+  "Ու": ["photos/abc/u.webp", "photo"],
+  "և": ["photos/abc/yev.webp", "art"],
+  "Յ": ["photos/abc/yi.webp", "art"],
+  "Զ": ["photos/abc/za.webp", "art"]
+};
 const ABC_COLORS = ["coral","orange","gold","green","teal","sky","purple","pink"];
 
 // Words that flip on the hero card (all from the packs)
@@ -2334,6 +2366,13 @@ const SEASONS = [
     abc("say").textContent = say;
     abc("en").textContent = en;
     abc("note").textContent = note || "";
+    const pic = ABC_PIC[up];
+    const panel = abc("photo");
+    panel.classList.toggle("is-empty", !pic);
+    panel.classList.toggle("is-art", !!pic && pic[1] === "art");
+    panel.innerHTML = pic
+      ? `<img src="${esc(pic[0])}" alt="" width="520" height="277" loading="lazy" decoding="async">`
+      : `<span class="abc-card__soon">Photo on the way</span>`;
     if (focus) tiles[current].focus();
     if (!reduceMotion && abcCard.animate) {
       abcCard.querySelector(".abc-card__glyph").animate([{transform:"scale(.82) rotate(-4deg)", opacity:.3}, {transform:"scale(1) rotate(0)", opacity:1}], {duration:260, easing:"cubic-bezier(.2,.9,.3,1.25)"});
