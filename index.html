@@ -483,6 +483,7 @@ select.field{appearance:none;-webkit-appearance:none;padding-right:44px;cursor:p
 .abc-card__glyph .low{font-size:.62em;font-weight:600}
 .abc-card__name{font-weight:700;font-size:1.02rem;color:var(--ink-2)}
 .abc-card__name b{font-family:var(--f-display);font-weight:600;font-size:1.3em;color:var(--ink)}
+.abc-card__namesay{font-family:var(--f-text);font-weight:600;font-size:.92em;color:var(--ink-2);margin-left:.15em}
 .abc-card__sound{margin-top:2px;font-size:.98rem;line-height:1.35;color:var(--ink-2)}
 .abc-card__word{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-top:12px;padding-top:12px;border-top:2px dashed var(--line)}
 .abc-card__hy{font-family:var(--f-hy);font-weight:600;font-size:1.65rem;line-height:1.15;color:var(--deep)}
@@ -1226,7 +1227,7 @@ a.soc:active{transform:translateY(4px);box-shadow:0 2px 0 var(--edge)}
           <div class="abc-card__body">
             <p class="abc-card__glyph" lang="hy"><span data-abc="up">Ա</span><span class="low" data-abc="low">ա</span></p>
             <div>
-              <p class="abc-card__name" data-abc="name">Called <b>ayb</b></p>
+              <p class="abc-card__name" data-abc="name">Called <b lang="hy">Այբ</b> <span class="abc-card__namesay">(ayb)</span></p>
               <p class="abc-card__sound" data-abc="sound">Sounds like the a in father</p>
             </div>
             <p class="abc-card__word"><span class="abc-card__hy" lang="hy" data-abc="word">Արև</span><span class="abc-card__say" data-abc="say">a-REV</span><span class="abc-card__en" data-abc="en">sun</span></p>
@@ -1765,48 +1766,48 @@ const HOLIDAYS = [
 ];
 /* ==== end of PRODUCTS ==== */
 
-// All 39 letters. Ա, Բ, Կ and Ծ match the alphabet deck; the rest are for review.
-// [capital, small, letter name, sounds like..., word, how to say it, meaning, optional note]
+// All 39 letters, each with the name Armenian families call it by.
+// [capital, small, name, name in Armenian, sounds like..., word, how to say it, meaning, optional note]
 const ALPHABET = [
-  ["Ա","ա","ayb","the a in father","Արև","a-REV","sun"],
-  ["Բ","բ","ben","the b in baby","Բադ","bad","duck"],
-  ["Գ","գ","gim","the g in go","Գորտ","gort","frog"],
-  ["Դ","դ","da","the d in dog","Դդում","duh-DOOM","pumpkin"],
-  ["Ե","ե","yech","ye in yes at the start of a word, and e in bed after that","Եղբայր","yegh-BAYR","brother"],
-  ["Զ","զ","za","the z in zoo","Զատիկ","za-TIK","ladybug","Զատիկ also means Easter."],
-  ["Է","է","e","the e in bed","Էշ","esh","donkey"],
-  ["Ը","ը","ut","the quick uh in about","Ընկեր","yn-KER","friend","At the end of a word, ը means “the.”"],
-  ["Թ","թ","to","the t in top, with a puff of air","Թիթեռ","ti-TERR","butterfly"],
-  ["Ժ","ժ","zhe","the s in treasure","Ժամացույց","zha-ma-TSUYTS","clock"],
-  ["Ի","ի","ini","the ee in see","Ինքնաթիռ","ink-na-TIRR","airplane"],
-  ["Լ","լ","lyun","the l in lamp","Լուսին","loo-SIN","moon"],
-  ["Խ","խ","khe","the scratchy ch in Bach","Խնձոր","khn-DZOR","apple"],
-  ["Ծ","ծ","tsa","the ts in cats, with no puff of air","Ծաղիկ","tsa-GHEEK","flower"],
-  ["Կ","կ","ken","the k in sky, with no puff of air","Կատու","kah-TOO","cat"],
-  ["Հ","հ","ho","the h in hat","Հավ","hav","hen"],
-  ["Ձ","ձ","dza","the ds in kids","Ձի","dzi","horse"],
-  ["Ղ","ղ","ghat","a soft, gargly gh, like a French r","Ղեկ","ghek","steering wheel"],
-  ["Ճ","ճ","che","the ch in church, with no puff of air","Ճուտ","choot","chick"],
-  ["Մ","մ","men","the m in mom","Մուկ","mook","mouse"],
-  ["Յ","յ","hi","the y in yes","Յոթ","yot","seven"],
-  ["Ն","ն","nu","the n in nose","Նապաստակ","na-pas-TAK","rabbit"],
-  ["Շ","շ","sha","the sh in shoe","Շուն","shoon","dog"],
-  ["Ո","ո","vo","vo in vote at the start of a word, and o in more after that","Ոչխար","voch-KHAR","sheep"],
-  ["Չ","չ","cha","the ch in church, with a puff of air","Չամիչ","cha-MEECH","raisin"],
-  ["Պ","պ","pe","the p in spin, with no puff of air","Պանիր","pa-NIR","cheese"],
-  ["Ջ","ջ","je","the j in jam","Ջուր","joor","water"],
-  ["Ռ","ռ","rra","a rolled rr","Ռետին","rre-TEEN","eraser"],
-  ["Ս","ս","se","the s in sun","Սիրտ","seert","heart"],
-  ["Վ","վ","vev","the v in van","Վարդ","vard","rose"],
-  ["Տ","տ","tyun","the t in stop, with no puff of air","Տուն","toon","house"],
-  ["Ր","ր","re","a quick tapped r, like the tt in butter","Գիրք","girk","book","No Armenian word starts with ր, so look for it in the middle."],
-  ["Ց","ց","tso","the ts in cats, with a puff of air","Ցուլ","tsool","bull"],
-  ["Ու","ու","u","the oo in moon","Ուրախ","u-RAKH","happy","Two letters, one sound."],
-  ["Փ","փ","pyur","the p in pop, with a puff of air","Փիղ","pigh","elephant"],
-  ["Ք","ք","ke","the k in kite, with a puff of air","Քիթ","kit","nose"],
-  ["և","","yev","yev at the start of a word, and ev after that","Սև","sev","black","On its own, և means “and.”"],
-  ["Օ","օ","o","the o in more","Օդապարիկ","o-da-pa-RIK","balloon"],
-  ["Ֆ","ֆ","fe","the f in fish","Ֆուտբոլ","foot-BOL","soccer"]
+  ["Ա","ա","ayb","Այբ","the a in father","Արև","a-REV","sun"],
+  ["Բ","բ","ben","Բեն","the b in baby","Բադ","bad","duck"],
+  ["Գ","գ","gim","Գիմ","the g in go","Գորտ","gort","frog"],
+  ["Դ","դ","da","Դա","the d in dog","Դդում","duh-DOOM","pumpkin"],
+  ["Ե","ե","yech","Եչ","ye in yes at the start of a word, and e in bed after that","Եղբայր","yegh-BAYR","brother"],
+  ["Զ","զ","za","Զա","the z in zoo","Զատիկ","za-TIK","ladybug","Զատիկ also means Easter."],
+  ["Է","է","e","Է","the e in bed","Էշ","esh","donkey","Its name is just the letter itself."],
+  ["Ը","ը","uht","Ըթ","the quick uh in about","Ընկեր","uhn-KER","friend","At the end of a word, ը means “the.”"],
+  ["Թ","թ","to","Թո","the t in top, with a puff of air","Թիթեռ","ti-TERR","butterfly"],
+  ["Ժ","ժ","zhe","Ժե","the s in treasure","Ժամացույց","zha-ma-TSUYTS","clock"],
+  ["Ի","ի","ini","Ինի","the ee in see","Ինքնաթիռ","ink-na-TIRR","airplane"],
+  ["Լ","լ","lyun","Լյուն","the l in lamp","Լուսին","loo-SIN","moon"],
+  ["Խ","խ","khe","Խե","the scratchy ch in Bach","Խնձոր","khuhn-DZOR","apple"],
+  ["Ծ","ծ","tsa","Ծա","the ts in cats, with no puff of air","Ծաղիկ","tsa-GHEEK","flower"],
+  ["Կ","կ","ken","Կեն","the k in sky, with no puff of air","Կատու","kah-TOO","cat"],
+  ["Հ","հ","ho","Հո","the h in hat","Հավ","hav","hen"],
+  ["Ձ","ձ","dza","Ձա","the ds in kids","Ձի","dzi","horse"],
+  ["Ղ","ղ","ghat","Ղատ","a soft, gargly gh, like a French r","Ղեկ","ghek","steering wheel"],
+  ["Ճ","ճ","che","Ճե","the ch in church, with no puff of air","Ճուտ","choot","chick"],
+  ["Մ","մ","men","Մեն","the m in mom","Մուկ","mook","mouse"],
+  ["Յ","յ","yi","Յի","the y in yes","Յոթ","yot","seven"],
+  ["Ն","ն","nu","Նու","the n in nose","Նապաստակ","na-pas-TAK","rabbit"],
+  ["Շ","շ","sha","Շա","the sh in shoe","Շուն","shoon","dog"],
+  ["Ո","ո","vo","Վո","vo in vote at the start of a word, and o in more after that","Ոչխար","voch-KHAR","sheep","Its name is spelled with Վ, not Ո."],
+  ["Չ","չ","cha","Չա","the ch in church, with a puff of air","Չամիչ","cha-MEECH","raisin"],
+  ["Պ","պ","pe","Պե","the p in spin, with no puff of air","Պանիր","pa-NIR","cheese"],
+  ["Ջ","ջ","je","Ջե","the j in jam","Ջուր","joor","water"],
+  ["Ռ","ռ","rra","Ռա","a rolled rr","Ռետին","rre-TEEN","eraser"],
+  ["Ս","ս","se","Սե","the s in sun","Սիրտ","seert","heart"],
+  ["Վ","վ","vev","Վեվ","the v in van","Վարդ","vard","rose"],
+  ["Տ","տ","tyun","Տյուն","the t in stop, with no puff of air","Տուն","toon","house"],
+  ["Ր","ր","re","Րե","a quick tapped r, like the tt in butter","Գիրք","girk","book","No Armenian word starts with ր, so look for it in the middle."],
+  ["Ց","ց","tso","Ցո","the ts in cats, with a puff of air","Ցուլ","tsool","bull"],
+  ["Ու","ու","u","Ու","the oo in moon","Ուրախ","oo-RAKH","happy","Two letters, one sound. Its name is just the letter itself."],
+  ["Փ","փ","pyur","Փյուր","the p in pop, with a puff of air","Փիղ","pigh","elephant"],
+  ["Ք","ք","ke","Քե","the k in kite, with a puff of air","Քիթ","kit","nose"],
+  ["և","","yev","Եվ","yev at the start of a word, and ev after that","Սև","sev","black","On its own, և means “and.”"],
+  ["Օ","օ","o","Օ","the o in more","Օդապարիկ","o-da-pa-RIK","balloon","Its name is just the letter itself."],
+  ["Ֆ","ֆ","fe","Ֆե","the f in fish","Ֆուտբոլ","foot-BOL","soccer"]
 ];
 const ABC_COLORS = ["coral","orange","gold","green","teal","sky","purple","pink"];
 
@@ -2312,13 +2313,13 @@ const SEASONS = [
   const abc = name => abcCard.querySelector(`[data-abc="${name}"]`);
   tilesBox.innerHTML = ALPHABET.map((l, i) => {
     const pair = l[0].length > 1 || l[0] === "և";
-    return `<button type="button" class="ctile abc__tile c-${ABC_COLORS[i % ABC_COLORS.length]}" role="radio" aria-checked="false" tabindex="-1" data-i="${i}" aria-label="${esc(l[0])}, ${esc(l[2])}"><span lang="hy"${pair ? ' class="is-pair"' : ""}>${esc(l[0])}</span></button>`;
+    return `<button type="button" class="ctile abc__tile c-${ABC_COLORS[i % ABC_COLORS.length]}" role="radio" aria-checked="false" tabindex="-1" data-i="${i}" aria-label="${esc(l[0])}, called ${esc(l[3])}, ${esc(l[2])}"><span lang="hy"${pair ? ' class="is-pair"' : ""}>${esc(l[0])}</span></button>`;
   }).join("");
   const tiles = [...tilesBox.querySelectorAll(".abc__tile")];
   let current = 0;
   function showLetter(i, focus) {
     current = (i + ALPHABET.length) % ALPHABET.length;
-    const [up, low, name, sound, word, say, en, note] = ALPHABET[current];
+    const [up, low, name, nameHy, sound, word, say, en, note] = ALPHABET[current];
     const color = ABC_COLORS[current % ABC_COLORS.length];
     tiles.forEach((t, j) => { const on = j === current; t.setAttribute("aria-checked", String(on)); t.tabIndex = on ? 0 : -1; });
     abcCard.classList.remove(colorClass(abcCard));
@@ -2327,7 +2328,7 @@ const SEASONS = [
     abc("num").textContent = `${String(current + 1).padStart(2, "0")} of ${ALPHABET.length}`;
     abc("up").textContent = up;
     abc("low").textContent = low;
-    abc("name").innerHTML = `Called <b>${esc(name)}</b>`;
+    abc("name").innerHTML = `Called <b lang="hy">${esc(nameHy)}</b> <span class="abc-card__namesay">(${esc(name)})</span>`;
     abc("sound").textContent = `Sounds like ${sound}`;
     abc("word").textContent = word;
     abc("say").textContent = say;
